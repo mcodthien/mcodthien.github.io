@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>回家地址永远不迷路_回家地址导航不迷路_回家地址发布页</title>
+<meta name="description" content="回家地址永远不迷路，提供回家地址导航、回家地址发布页、最新可用回家路线与入口收藏指南，让每一次找路都不再迷路。">
+<meta name="keywords" content="回家地址永远不迷路,回家地址导航,回家地址发布页,回家路线,入口收藏">
+<meta name="author" content="回家地址永远不迷路">
+<meta property="og:title" content="回家地址永远不迷路_回家地址导航不迷路_回家地址发布页">
+<meta property="og:description" content="回家地址永远不迷路，提供回家地址导航、回家地址发布页、最新可用回家路线与入口收藏指南。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://example.com/">
+<style>
+:root{
+  --brand:#16564a;
+  --brand-dark:#0e3d35;
+  --brand-light:#e6f2ef;
+  --accent:#e2711d;
+  --accent-soft:#fdf0e4;
+  --ink:#1c2422;
+  --ink-soft:#4b5a56;
+  --line:#d9e3e0;
+  --bg:#f6faf9;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(16,60,52,.10);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,0.55vw + 13.6px,17px);
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover,a:focus{text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:.6rem 1rem;z-index:99;}
+.skip:focus{left:8px;top:8px;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,250,249,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1200px;margin:0 auto;padding:.7rem 1.1rem;
+  display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.05rem;color:var(--brand-dark);letter-spacing:.3px;}
+.brand-mark{
+  width:34px;height:34px;border-radius:10px;flex:none;
+  background:linear-gradient(140deg,var(--brand),#2f8d78);
+  color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:700;
+}
+.nav-toggle{
+  margin-left:auto;display:none;border:1px solid var(--line);background:#fff;color:var(--brand-dark);
+  border-radius:10px;padding:.45rem .7rem;font-size:.9rem;cursor:pointer;
+}
+.nav{margin-left:auto;}
+.nav ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;}
+.nav a{
+  display:block;padding:.42rem .7rem;border-radius:9px;font-size:.92rem;color:var(--ink-soft);font-weight:600;
+}
+.nav a:hover{background:var(--brand-light);color:var(--brand-dark);text-decoration:none;}
+.nav a.is-active{background:var(--brand);color:#fff;}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 380px at 88% -10%,rgba(226,113,29,.16),transparent 60%),
+    linear-gradient(160deg,#0f4237,#1d6a58 55%,#2a8170);
+  color:#eaf6f3;
+}
+.hero-inner{
+  max-width:1200px;margin:0 auto;padding:clamp(2.6rem,7vw,5.2rem) 1.1rem clamp(2.4rem,6vw,4.4rem);
+  display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.28rem .8rem;border-radius:999px;font-size:.8rem;letter-spacing:1px;margin-bottom:1rem;
+}
+.hero h1{
+  font-size:clamp(1.9rem,4.6vw,3.1rem);line-height:1.25;margin:.2rem 0 1rem;letter-spacing:.5px;
+}
+.hero h1 span{color:#ffd9b3;}
+.hero p.lead{font-size:clamp(.98rem,1.4vw,1.1rem);color:#cfe6e0;max-width:46ch;margin:0 0 1.6rem;}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap;}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;padding:.72rem 1.35rem;
+  font-weight:700;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(226,113,29,.32);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(226,113,29,.38);text-decoration:none;}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.4);}
+.btn-ghost:hover{background:rgba(255,255,255,.2);text-decoration:none;}
+.hero-card{
+  background:rgba(255,255,255,.96);color:var(--ink);border-radius:var(--radius);
+  padding:1.2rem;box-shadow:0 18px 40px rgba(6,32,26,.28);
+}
+.hero-card h2{font-size:1rem;margin:.1rem 0 .8rem;color:var(--brand-dark);}
+.route-list{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;}
+.route-list li{
+  display:flex;align-items:center;gap:.6rem;padding:.55rem .75rem;border-radius:11px;
+  background:var(--brand-light);font-size:.9rem;font-weight:600;color:var(--brand-dark);
+}
+.route-list li .dot{width:9px;height:9px;border-radius:50%;background:#2f9d7f;flex:none;box-shadow:0 0 0 4px rgba(47,157,127,.18);}
+.route-list li small{margin-left:auto;font-weight:500;color:var(--ink-soft);font-size:.78rem;}
+
+/* layout helpers */
+main{display:block;}
+.section{max-width:1200px;margin:0 auto;padding:clamp(2.4rem,6vw,4.2rem) 1.1rem;}
+.section-alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.section-head{max-width:64ch;margin-bottom:1.8rem;}
+.section-head h2{
+  font-size:clamp(1.35rem,2.6vw,1.95rem);margin:.1rem 0 .6rem;color:var(--brand-dark);letter-spacing:.3px;
+}
+.section-head p{color:var(--ink-soft);margin:0;}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:1.2px;margin-bottom:.4rem;}
+
+/* filter tools */
+.tools{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.4rem;}
+.search-box{position:relative;flex:1 1 260px;min-width:200px;}
+.search-box input{
+  width:100%;padding:.7rem .95rem .7rem 2.3rem;border-radius:999px;border:1px solid var(--line);
+  background:#fff;font-size:.92rem;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(22,86,74,.12);}
+.search-box::before{
+  content:"⌕";position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--ink-soft);font-size:1.05rem;
+}
+.chips{display:flex;gap:.45rem;flex-wrap:wrap;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;
+  padding:.42rem .95rem;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .18s ease;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.filter-note{font-size:.85rem;color:var(--ink-soft);margin:0 0 1rem;}
+.filter-note strong{color:var(--brand-dark);}
+
+/* cards */
+.grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem;
+  display:flex;flex-direction:column;gap:.6rem;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#bcd6cf;}
+.card h3{margin:0;font-size:1.03rem;color:var(--brand-dark);}
+.card p{margin:0;color:var(--ink-soft);font-size:.92rem;}
+.card-meta{display:flex;align-items:center;gap:.5rem;font-size:.78rem;color:var(--ink-soft);}
+.badge{
+  background:var(--accent-soft);color:#a34f0e;border-radius:999px;padding:.13rem .6rem;font-weight:700;font-size:.75rem;
+}
+.badge-green{background:var(--brand-light);color:var(--brand-dark);}
+.card-actions{display:flex;gap:.5rem;margin-top:auto;padding-top:.5rem;flex-wrap:wrap;}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:9px;
+  padding:.34rem .68rem;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .16s ease;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.mini-btn.is-on{background:var(--brand);border-color:var(--brand);color:#fff;}
+.mini-btn.liked{background:var(--accent);border-color:var(--accent);color:#fff;}
+
+/* steps */
+.steps{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:step;}
+.step{
+  background:#fff;border-radius:var(--radius);padding:1.15rem;border:1px solid var(--line);position:relative;
+}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-13px;left:1.1rem;width:28px;height:28px;border-radius:9px;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem;
+}
+.step h3{margin:.6rem 0 .35rem;font-size:1rem;color:var(--brand-dark);}
+.step p{margin:0;font-size:.9rem;color:var(--ink-soft);}
+
+/* article split */
+.split{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(1.2rem,3vw,2.4rem);align-items:start;}
+.article p{color:var(--ink-soft);margin:0 0 1rem;}
+.article h3{color:var(--brand-dark);font-size:1.1rem;margin:1.7rem 0 .5rem;}
+.article strong{color:var(--ink);}
+.aside-box{
+  background:linear-gradient(170deg,#0f4237,#256e5c);color:#e6f4f0;border-radius:var(--radius);
+  padding:1.35rem;box-shadow:var(--shadow);position:sticky;top:88px;
+}
+.aside-box h3{margin-top:0;font-size:1.05rem;}
+.aside-box ul{margin:0;padding-left:1.15rem;font-size:.9rem;color:#c8e3dc;display:grid;gap:.5rem;}
+.aside-box a{color:#ffd9b3;}
+
+/* faq */
+.faq{display:grid;gap:.7rem;}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;
+  font-size:.98rem;font-weight:700;color:var(--brand-dark);cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;
+}
+.faq-q:hover{background:var(--brand-light);}
+.faq-q .ico{color:var(--accent);font-size:1.15rem;transition:transform .2s ease;flex:none;}
+.faq-item.open .faq-q .ico{transform:rotate(45deg);}
+.faq-a{display:none;padding:0 1.1rem 1.05rem;color:var(--ink-soft);font-size:.92rem;}
+.faq-item.open .faq-a{display:block;}
+
+/* stats */
+.stats{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));}
+.stat{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;text-align:center;
+}
+.stat b{display:block;font-size:1.85rem;color:var(--brand);line-height:1.2;}
+.stat span{font-size:.85rem;color:var(--ink-soft);}
+
+/* footer */
+.site-footer{background:#0d3229;color:#b9d6ce;padding:2.6rem 1.1rem 1.4rem;}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem;}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .7rem;}
+.site-footer p{font-size:.9rem;margin:0 0 .6rem;color:#a6c7be;}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.42rem;font-size:.9rem;}
+.site-footer a{color:#cfe6e0;}
+.site-footer a:hover{color:#ffd9b3;}
+.footer-bottom{
+  max-width:1200px;margin:1.8rem auto 0;padding-top:1rem;border-top:1px solid rgba(255,255,255,.14);
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#8fb3a9;
+}
+
+/* floating tools */
+.float-tools{position:fixed;right:16px;bottom:18px;display:flex;flex-direction:column;gap:.5rem;z-index:60;}
+.float-btn{
+  width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--brand-dark);
+  box-shadow:var(--shadow);cursor:pointer;font-size:1.05rem;display:grid;place-items:center;transition:transform .16s ease;
+}
+.float-btn:hover{transform:translateY(-3px);}
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:var(--brand-dark);color:#fff;padding:.65rem 1.15rem;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:80;box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+.hidden{display:none !important;}
+
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.8rem;}
+  .split{grid-template-columns:1fr;}
+  .aside-box{position:static;}
+  .footer-inner{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;}
+  .nav{width:100%;margin-left:0;display:none;}
+  .nav.open{display:block;}
+  .nav ul{flex-direction:column;gap:.15rem;padding-bottom:.5rem;}
+  .nav a{padding:.6rem .8rem;}
+  .hero-card{padding:1rem;}
+  .footer-inner{grid-template-columns:1fr;}
+  .grid{grid-template-columns:1fr;}
+  .float-tools{right:10px;bottom:12px;}
+}
+@media (max-width:480px){
+  .header-inner{padding:.6rem .8rem;}
+  .section{padding-left:.85rem;padding-right:.85rem;}
+  .hero-actions .btn{flex:1 1 100%;justify-content:center;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">回</span>
+      <span>回家地址永远不迷路</span>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">菜单</button>
+    <nav class="nav" id="primaryNav" aria-label="主导航">
+      <ul>
+        <li><a href="#routes" class="is-active">回家地址</a></li>
+        <li><a href="#guide">导航说明</a></li>
+        <li><a href="#tips">不迷路技巧</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#about">关于我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">回家地址导航 · 长期稳定更新</span>
+        <h1 id="heroTitle">回家地址永远不迷路，<span>每一条回家的路都有据可循</span></h1>
+        <p class="lead">我们把分散的回家入口整理成清晰的导航路网：回家地址、备用线路、发布页更新记录与收藏方式，全部集中呈现，让你在任何设备上都能快速找到回家的方向。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#routes">查看回家地址</a>
+          <a class="btn btn-ghost" href="#guide">了解导航方式</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="今日回家线路速览">
+        <h2>今日线路速览</h2>
+        <ul class="route-list">
+          <li><span class="dot" aria-hidden="true"></span>主线入口 · 回家地址<small>稳定</small></li>
+          <li><span class="dot" aria-hidden="true"></span>备用线路 A · 发布页<small>推荐</small></li>
+          <li><span class="dot" aria-hidden="true"></span>备用线路 B · 镜像站<small>畅通</small></li>
+          <li><span class="dot" aria-hidden="true"></span>移动端入口 · 收藏卡<small>轻量</small></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="routes" aria-labelledby="routesTitle">
+    <div class="section-head">
+      <span class="tag">回家地址导航</span>
+      <h2 id="routesTitle">按类型查找你的回家地址</h2>
+      <p>下方汇总了常见回家地址类型，支持关键词搜索与标签筛选。输入名称或用途，即可快速定位需要的回家路线。</p>
+    </div>
+
+    <div class="tools">
+      <div class="search-box">
+        <label class="skip" for="searchInput">搜索回家地址</label>
+        <input id="searchInput" type="search" placeholder="搜索回家地址、发布页、备用线路…" autocomplete="off">
+      </div>
+      <div class="chips" role="group" aria-label="地址类型筛选">
+        <button class="chip is-active" data-filter="all" type="button">全部</button>
+        <button class="chip" data-filter="main" type="button">主线</button>
+        <button class="chip" data-filter="backup" type="button">备用</button>
+        <button class="chip" data-filter="publish" type="button">发布页</button>
+        <button class="chip" data-filter="mobile" type="button">移动端</button>
+      </div>
+    </div>
+    <p class="filter-note" id="filterNote">当前显示全部 <strong>8</strong> 条回家地址记录。</p>
+
+    <div class="grid" id="routeGrid">
+      <article class="card" data-cat="main" data-keywords="主线 首页 回家地址 稳定 主入口">
+        <div class="card-meta"><span class="badge badge-green">主线</span><span>更新于 12-03</span></div>
+        <h3>回家地址主线入口</h3>
+        <p>最常用的回家地址主入口，页面结构简洁，适合日常固定收藏与快速访问。</p>
+        <div class="card-actions">
+          <button class="mini-btn like-btn" type="button">点赞 <span class="count">128</span></button>
+          <button class="mini-btn fav-btn" type="button">收藏</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="backup" data-keywords="备用线路 镜像 回家地址 应急">
+        <div class="card-meta"><span class="badge">备用</span><span>更新于 12-03</span></div>
+        <h3>备用线路 A 镜像站</h3>
+        <p>当主入口响应缓慢时切换使用，保证回家地址在任何时段都有可用的替代通路。</p>
+        <div class="card-actions">
+          <button class="mini-btn like-btn" type="button">点赞 <span class="count">96</span></button>
+          <button class="mini-btn fav-btn" type="button">收藏</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="backup" data-keywords="备用线路 分流 回家地址 网络">
+        <div class="card-meta"><span class="badge">备用</span><span>更新于 12-02</span></div>
+        <h3>备用线路 B 分流节点</h3>
+        <p>面向不同网络环境的分流线路，帮助回家地址在弱网条件下依然保持可达。</p>
+        <div class="card-actions">
+          <button class="mini-btn like-btn" type="button">点赞 <span class="count">74</span></button>
+          <button class="mini-btn fav-btn" type="button">收藏</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="publish" data-keywords="发布页 更新 回家地址 公告">
+        <div class="card-meta"><span class="badge">发布页</span><span>更新于 12-03</span></div>
+        <h3>回家地址发布页</h3>
+        <p>集中发布最新回家地址与变更记录，是判断线路有效性的第一手参照。</p>
+        <div class="card-actions">
+          <button class="mini-btn like-btn" type="button">点赞 <span class="count">152</span></button>
+          <button class="mini-btn fav-btn" type="button">收藏</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="mobile" data-keywords="移动端 手机 回家地址 轻量">
+        <div class="card-meta"><span class="badge badge-green">移动端</span><span>更新于 12-02</span></div>
+        <h3>移动端轻量入口</h3>
+        <p>为手机浏览优化的回家地址版本，加载更快，适合通勤途中随手打开。</p>
+        <div class="card-actions">
+          <button class="mini-btn like-btn" type="button">点赞 <span class="count">88</span></button>
+          <button class="mini-btn fav-btn" type="button">收藏</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="main" data-keywords="收藏卡 回家地址 稳定 长期">
+        <div class="card-meta"><span class="badge badge-green">主线</span><span>更新于 12-01</span></div>
+        <h3>长期收藏卡入口</h3>
+        <p>专为长期收藏设计，一次保存即可反复使用，减少反复寻找回家地址的麻烦。</p>
+        <div class="card-actions">
+          <button class="mini-btn like-btn" type="button">点赞 <span class="count">63</span></button>
+          <button class="mini-btn fav-btn" type="button">收藏</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="publish" data-keywords="发布页 归档 回家地址 历史记录">
+        <div class="card-meta"><span class="badge">发布页</span><span>更新于 11-30</span></div>
+        <h3>发布记录归档区</h3>
+        <p>按时间整理历次回家地址更新，方便核对线路变化与回溯历史入口。</p>
+        <div class="card-actions">
+          <button class="mini-btn like-btn" type="button">点赞 <span class="count">41</span></button>
+          <button class="mini-btn fav-btn" type="button">收藏</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="mobile" data-keywords="桌面快捷 回家地址 快捷方式">
+        <div class="card-meta"><span class="badge">移动端</span><span>更新于 11-28</span></div>
+        <h3>桌面快捷方式指引</h3>
+        <p>把回家地址添加到桌面，让回家这条路始终在触手可及的第一屏。</p>
+        <div class="card-actions">
+          <button class="mini-btn like-btn" type="button">点赞 <span class="count">55</span></button>
+          <button class="mini-btn fav-btn" type="button">收藏</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="guide" aria-labelledby="guideTitle">
+    <div class="section-head">
+      <span class="tag">导航说明</span>
+      <h2 id="guideTitle">四步完成一次不迷路的回家导航</h2>
+      <p>无论使用电脑还是手机，只要按下面的顺序操作，回家地址永远不迷路就会成为一条可复用的固定路径。</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>确认当前入口</h3>
+        <p>先核对页面上的回家地址是否与发布页记录一致，确认线路处于可用状态，再继续下一步。</p>
+      </div>
+      <div class="step">
+        <h3>选择合适线路</h3>
+        <p>主入口优先，遇到加载缓慢再切换备用线路；移动设备可直接使用轻量入口。</p>
+      </div>
+      <div class="step">
+        <h3>保存到收藏夹</h3>
+        <p>把常用回家地址加入浏览器收藏或桌面快捷方式，下次一键直达，不再重新搜索。</p>
+      </div>
+      <div class="step">
+        <h3>定期回看发布页</h3>
+        <p>线路偶有调整，定期查看发布页的更新记录，可第一时间掌握回家地址变化。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tips" aria-labelledby="tipsTitle">
+    <div class="split">
+      <div class="article">
+        <div class="section-head">
+          <span class="tag">不迷路技巧</span>
+          <h2 id="tipsTitle">让回家地址长期可用的方法</h2>
+        </div>
+        <p>很多人在寻找回家地址时，习惯临时搜索、反复试错，结果往往越找越乱。<strong>回家地址永远不迷路</strong>想解决的核心问题，是把“找路”这件事变成有章可循的固定流程，而不是每次都要重新摸索。</p>
+
+        <h3>一、建立自己的地址清单</h3>
+        <p>建议把主线入口、两条备用线路和发布页地址整理成一张清单，保存在同一处。清单不需要很长，但要做到分类清楚：哪一条是日常使用，哪一条是应急切换。有了这张清单，即便某一条线路临时不可用，也能在几十秒内完成切换，而不是陷入反复刷新。</p>
+
+        <h3>二、区分“入口”与“公告”</h3>
+        <p>入口负责抵达，公告负责判断。回家地址发布页承担的是公告角色，它告诉你当前哪条线路是有效的、哪些线路已经调整。把两者分开使用，效率会明显提高：先看发布页确认，再打开对应入口，避免在无效线路上浪费时间。</p>
+
+        <h3>三、移动端优先的收藏习惯</h3>
+        <p>多数人在手机上找回家地址的频率更高，因此建议把移动端入口单独收藏，并添加到桌面。轻量入口在弱网环境下表现更稳，加载更快。通勤、排队、临时出门这些场景里，一屏之内完成打开，体验会顺畅得多。</p>
+
+        <h3>四、遇到异常时的三步判断</h3>
+        <p>如果页面打不开，先判断是本地网络问题还是线路问题：切换网络试一次、访问发布页确认线路状态、再尝试备用线路。三步之内基本可以定位原因。与其盲目刷新几十次，不如按顺序排查，这也是“回家地址永远不迷路”这个名字里最想传达的意思——方法对了，路就不会丢。</p>
+
+        <h3>五、保持信息更新的节奏</h3>
+        <p>回家地址的更新并非高频事件，但一旦发生就需要及时跟进。建议形成固定习惯，例如每周回看一次发布页记录，把变更同步到自己的清单里。信息新，路径就稳；路径稳，回家这件事才真正轻松。</p>
+      </div>
+
+      <aside class="aside-box" aria-label="不迷路要点">
+        <h3>不迷路三要点</h3>
+        <ul>
+          <li>主入口收藏在第一位，应急线路单独整理。</li>
+          <li>先看发布页公告，再点对应回家地址。</li>
+          <li>手机端添加快捷方式，弱网环境也能快速打开。</li>
+        </ul>
+        <p style="margin-top:1rem;font-size:.88rem;color:#c8e3dc;">需要回顾线路变化？前往 <a href="#routes">回家地址导航</a> 查看全部记录。</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="statsTitle">
+    <div class="section-head">
+      <span class="tag">数据一览</span>
+      <h2 id="statsTitle">回家地址导航的日常运行情况</h2>
+      <p>这些数字来自发布页的常规统计，用于说明线路维护与更新的节奏。</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>8</b><span>常用回家地址线路</span></div>
+      <div class="stat"><b>36</b><span>近一年发布页更新记录</span></div>
+      <div class="stat"><b>99.2%</b><span>入口可访问率统计值</span></div>
+      <div class="stat"><b>24h</b><span>线路异常响应与切换周期</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faqTitle">
+    <div class="section-head">
+      <span class="tag">常见问题</span>
+      <h2 id="faqTitle">关于回家地址的常见疑问</h2>
+      <p>下面整理了用户最常问到的几个问题，点击标题即可展开查看。</p>
+    </div>
+    <div class="faq" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">为什么需要同时记住备用线路？<span class="ico" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>线路会因网络环境与维护节奏出现临时波动。同时记住主入口和备用线路，可以在一条不通时立刻切换，避免反复刷新与重新搜索回家地址。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">发布页和入口页有什么区别？<span class="ico" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>发布页用于公布最新回家地址与更新记录，是信息源；入口页用于实际访问。先看发布页确认状态，再打开入口，是最省时间的做法。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">页面打不开时应该先检查什么？<span class="ico" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>建议按顺序排查：先切换网络环境重试，再访问发布页确认线路状态，最后尝试备用线路。三步判断通常足以定位问题所在。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">手机端有更快的访问方式吗？<span class="ico" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>可以使用移动端轻量入口，并把常用回家地址添加到桌面快捷方式。一次添加，之后打开浏览器即可直接访问。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">如何快速复制当前页面链接？<span class="ico" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>点击页面右下方的复制按钮即可获取当前地址，系统会给出复制完成提示，方便你转发给同样需要回家地址的朋友。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="about" aria-labelledby="aboutTitle">
+    <div class="split">
+      <div class="article">
+        <div class="section-head">
+          <span class="tag">关于我们</span>
+          <h2 id="aboutTitle">回家地址永远不迷路</h2>
+        </div>
+        <p><strong>回家地址永远不迷路</strong>是一个以“可靠、清晰、可复查”为原则的导航站点。我们把回家地址按主线、备用、发布页、移动端四类整理，配合搜索与筛选，让任何人都能在最短时间内找到所需入口。</p>
+        <p>站内的每一条记录都附有更新时间和简短说明，帮助访问者判断线路的新鲜度。对于经常使用的用户，我们还提供收藏和点赞反馈，让常用线路更容易被识别。</p>
+        <p>我们相信，好的导航不是堆砌链接，而是让路径本身变得可理解。回家地址永远不迷路希望成为你收藏夹里那个稳定、安静、随时可用的固定位置。</p>
+      </div>
+      <aside class="aside-box" aria-label="联系与收藏">
+        <h3>把本站留在收藏夹</h3>
+        <ul>
+          <li>主线入口与备用线路集中管理</li>
+          <li>发布页更新记录可随时回看</li>
+          <li>搜索与标签筛选快速定位</li>
+          <li>移动端适配，打开即用</li>
+        </ul>
+        <div class="card-actions" style="margin-top:1rem;">
+          <button class="mini-btn fav-btn" type="button" style="background:#fff;border-color:transparent;">收藏本站</button>
+          <button class="mini-btn" type="button" id="copyBtn" style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);color:#fff;">复制链接</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <h3>回家地址永远不迷路</h3>
+      <p>专注回家地址导航与发布页更新，帮助每一位访问者在需要的时候快速找到回家的路。线路信息以发布页公告为准。</p>
+    </div>
+    <div>
+      <h3>快速导航</h3>
+      <ul>
+        <li><a href="#routes">回家地址导航</a></li>
+        <li><a href="#guide">导航说明</a></li>
+        <li><a href="#tips">不迷路技巧</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>使用建议</h3>
+      <ul>
+        <li>固定收藏主线入口</li>
+        <li>保存一到两条备用线路</li>
+        <li>定期回看发布页更新</li>
+        <li>移动端添加快捷方式</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 回家地址永远不迷路</span>
+    <span>回家地址导航 · 发布页 · 不迷路指南</span>
+  </div>
+</footer>
+
+<div class="float-tools">
+  <button class="float-btn" type="button" id="topBtn" title="回到顶部" aria-label="回到顶部">↑</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 1800);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 搜索 + 标签筛选 */
+  var searchInput = document.getElementById('searchInput');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#routeGrid .card'));
+  var filterNote = document.getElementById('filterNote');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = currentFilter === 'all' || card.getAttribute('data-cat') === currentFilter;
+      var text = (card.textContent + ' ' + (card.getAttribute('data-keywords')||'')).toLowerCase();
+      var qOk = !q || text.indexOf(q) !== -1;
+      var show = catOk && qOk;
+      card.classList.toggle('hidden', !show);
+      if(show) visible++;
+    });
+    var label = q ? '关键词“' + q + '”' : '当前筛选';
+    filterNote.innerHTML = label + ' 下共匹配 <strong>' + visible + '</strong> 条回家地址记录。';
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('is-active'); });
+      chip.classList.add('is-active');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  applyFilter();
+
+  /* 点赞数字变化 */
+  document.querySelectorAll('#routeGrid .like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.count');
+      var n = parseInt(countEl.textContent, 10);
+      if(btn.classList.toggle('liked')){
+        countEl.textContent = n + 1;
+        toast('已为这条回家地址点赞');
+      } else {
+        countEl.textContent = n;
+      }
+    });
+  });
+
+  /* 收藏状态切换 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('is-on');
+      btn.textContent = on ? '已收藏' : '收藏';
+      toast(on ? '已收藏到本地列表' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('#faqList .faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyBtn');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var url = window.location.href;
+      function done(){
+        copyBtn.textContent = '已复制';
+        toast('当前页面链接已复制');
+        setTimeout(function(){ copyBtn.textContent = '复制链接'; }, 1600);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done).catch(function(){
+          toast('复制失败，请手动复制地址栏链接');
+        });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand('copy'); done(); }catch(e){ toast('复制失败，请手动复制地址栏链接'); }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  /* 回到顶部 */
+  var topBtn = document.getElementById('topBtn');
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var sections = navLinks.map(function(a){
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+  if('IntersectionObserver' in window && sections.length){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){ a.classList.remove('is-active'); });
+          var link = document.querySelector('.nav a[href="#' + en.target.id + '"]');
+          if(link) link.classList.add('is-active');
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ obs.observe(s); });
+  }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "回家地址永远不迷路",
+      "url": "https://example.com/",
+      "description": "回家地址永远不迷路，提供回家地址导航、回家地址发布页、备用线路与入口收藏指南。",
+      "inLanguage": "zh-CN",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://example.com/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Organization",
+      "name": "回家地址永远不迷路",
+      "url": "https://example.com/",
+      "description": "面向日常访问的回家地址导航与发布页更新服务站点。",
+      "foundingDate": "2024-01-01"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "为什么需要同时记住备用线路？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "线路会因网络环境与维护节奏出现临时波动。同时记住主入口和备用线路，可以在一条不通时立刻切换，避免反复刷新与重新搜索回家地址。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "发布页和入口页有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "发布页用于公布最新回家地址与更新记录，是信息源；入口页用于实际访问。先看发布页确认状态，再打开入口，是省时间的做法。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "页面打不开时应该先检查什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "建议按顺序排查：先切换网络环境重试，再访问发布页确认线路状态，最后尝试备用线路。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
